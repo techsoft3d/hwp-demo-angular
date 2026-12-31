@@ -12,16 +12,16 @@
       <!-- Nav Bar -->
       <ul class="nav nav-tabs px-3">
         <li class="nav-item">
-          <button class="nav-link" [ngClass]="{'active': currentTab == Tab.home}" (click)="changeTab(Tab.home)" type="button">Home</button>
+          <button class="nav-link" [ngClass]="{'active': currentTab === Tab.home}" (click)="changeTab(Tab.home)" type="button">Home</button>
         </li>
         <li class="nav-item">
-          <button class="nav-link" [ngClass]="{'active': currentTab == Tab.modelStructure}" (click)="changeTab(Tab.modelStructure)" type="button">ModelStructure</button>
+          <button class="nav-link" [ngClass]="{'active': currentTab === Tab.modelStructure}" (click)="changeTab(Tab.modelStructure)" type="button">ModelStructure</button>
         </li>
       </ul>
       <!-- Tab Contents -->
       <div class="tab-content p-3">
         <!-- Home Tab -->
-        <div class="tab-pane fade show" [ngClass]="{'active': currentTab == Tab.home}">
+        <div class="tab-pane fade show" [ngClass]="{'active': currentTab === Tab.home}">
           <h2>Angular Demo for Hoops Web Platform</h2>
           <!-- Operator Selection -->
           <h5>Operator</h5>
@@ -33,34 +33,42 @@
           </select>
           <!-- Camera Status -->
           <h5>Camera Status</h5>
-          <p *ngIf="!cameraStatus">unavailable</p>
-          <div *ngIf="cameraStatus">
-            <p class="mb-0"><strong>Position:</strong>
+          @if (!cameraStatus) {
+            <p>unavailable</p>
+          }
+          @if (cameraStatus) {
+            <div>
+              <p class="mb-0"><strong>Position:</strong>
               ({{cameraStatus.position.x.toFixed(2)}}, {{cameraStatus.position.y.toFixed(2)}},
               {{cameraStatus.position.z.toFixed(2)}})
             </p>
             <p class="mb-0"><strong>Target:</strong>
-              ({{cameraStatus.target.x.toFixed(2)}}, {{cameraStatus.target.y.toFixed(2)}},
-              {{cameraStatus.target.z.toFixed(2)}})
-            </p>
-            <p class="mb-0"><strong>Up:</strong>
-              ({{cameraStatus.up.x.toFixed(2)}}, {{cameraStatus.up.y.toFixed(2)}}, {{cameraStatus.up.z.toFixed(2)}})
-            </p>
-            <p class="mb-0"><strong>Width:</strong> {{cameraStatus.width.toFixed(2)}} &nbsp; <strong>Height:</strong>
-              {{cameraStatus.height.toFixed(2)}}</p>
-            <p class="mb-0"><strong>Projection:</strong> {{cameraStatus.projection.toFixed(2)}} &nbsp;
-              <strong>NearLimit:</strong> {{cameraStatus.nearLimit.toFixed(2)}}
-            </p>
-            <p class="mb-0"><strong>Class Name:</strong> {{cameraStatus.className}}</p>
-          </div>
-        </div>
-        <!-- ModelStructure Tab -->
-        <div class="tab-pane fade show" [ngClass]="{'active': currentTab == Tab.modelStructure}">
-          <h5>Model Structure</h5>
-          <p *ngIf="!modelStructureIsReady">Model structure is not ready"</p>
-          <app-model-tree *ngIf="modelStructureIsReady" [hwv]="hwv"></app-model-tree>
-        </div>
-      </div>
-    </div>
+            ({{cameraStatus.target.x.toFixed(2)}}, {{cameraStatus.target.y.toFixed(2)}},
+            {{cameraStatus.target.z.toFixed(2)}})
+          </p>
+          <p class="mb-0"><strong>Up:</strong>
+          ({{cameraStatus.up.x.toFixed(2)}}, {{cameraStatus.up.y.toFixed(2)}}, {{cameraStatus.up.z.toFixed(2)}})
+        </p>
+        <p class="mb-0"><strong>Width:</strong> {{cameraStatus.width.toFixed(2)}} &nbsp; <strong>Height:</strong>
+      {{cameraStatus.height.toFixed(2)}}</p>
+      <p class="mb-0"><strong>Projection:</strong> {{cameraStatus.projection.toFixed(2)}} &nbsp;
+      <strong>NearLimit:</strong> {{cameraStatus.nearLimit.toFixed(2)}}
+    </p>
+    <p class="mb-0"><strong>Class Name:</strong> {{cameraStatus.className}}</p>
   </div>
+}
+</div>
+<!-- ModelStructure Tab -->
+<div class="tab-pane fade show" [ngClass]="{'active': currentTab === Tab.modelStructure}">
+  <h5>Model Structure</h5>
+  @if (!modelStructureIsReady) {
+    <p>Model structure is not ready"</p>
+  }
+  @if (modelStructureIsReady) {
+    <app-model-tree [hwv]="hwv"></app-model-tree>
+  }
+</div>
+</div>
+</div>
+</div>
 </div>

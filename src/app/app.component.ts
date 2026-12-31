@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CameraStatus } from 'src/data/camera-status';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { CameraStatus } from '../data/camera-status';
 
 enum Tab {
   home,
@@ -9,7 +9,9 @@ enum Tab {
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class AppComponent {
 
@@ -21,9 +23,6 @@ export class AppComponent {
   // Tab Control
   public currentTab = Tab.home;
   public Tab = Tab;
-
-  constructor() {
-  }
 
   // When the WebViewer is ready
   newWebViewer(newHwv: Communicator.WebViewer) {
@@ -44,7 +43,7 @@ export class AppComponent {
     this.changeOperator = (event: Event) => {
       newHwv.operatorManager.clear();
       newHwv.operatorManager.push(Communicator.OperatorId.Orbit);
-      let newOperator = (event.target as HTMLSelectElement).value;
+      const newOperator = (event.target as HTMLSelectElement).value;
       if (newOperator === "Area Select") {
         newHwv.operatorManager.push(Communicator.OperatorId.AreaSelect);
       } else if (newOperator === "Select") {
@@ -65,5 +64,5 @@ export class AppComponent {
   }
 
   // Change operator
-  changeOperator(event: Event) { }
+  changeOperator: (event: Event) => void = () => { /* replaced once the viewer is ready */ };
 }

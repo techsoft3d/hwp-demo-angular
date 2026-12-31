@@ -2,4 +2,6 @@
     <div [ngClass]="getCaretClass()" (click)="collapseClick()" class="py-1"></div>
     <div (click)="selectClick()" class="py-1 flex-fill cursor-pointer user-select-none">{{ nodeName }}</div>
 </div>
-<app-model-tree-item *ngFor="let child of children" [ngClass]="{'d-none': isCollapsed}" [modelTree]="modelTree" [hwv]="hwv" [nodeId]="child" [level]="level+1"></app-model-tree-item>
+@for (child of children; track child) {
+  <app-model-tree-item [ngClass]="{'d-none': isCollapsed}" [modelTree]="modelTree" [hwv]="hwv" [nodeId]="child" [level]="level+1"></app-model-tree-item>
+}

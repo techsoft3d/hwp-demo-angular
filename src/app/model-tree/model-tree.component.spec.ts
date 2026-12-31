@@ -1,6 +1,9 @@
+import { CommonModule } from '@angular/common';
+import { ModelTreeItemComponent } from '../model-tree-item/model-tree-item.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ModelTreeComponent } from './model-tree.component';
+import { createFakeWebViewer } from '../testing/fake-web-viewer';
 
 describe('ModelTreeComponent', () => {
   let component: ModelTreeComponent;
@@ -8,7 +11,8 @@ describe('ModelTreeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ModelTreeComponent ]
+      imports: [ CommonModule ],
+      declarations: [ ModelTreeComponent, ModelTreeItemComponent ]
     })
     .compileComponents();
   });
@@ -16,10 +20,11 @@ describe('ModelTreeComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ModelTreeComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    component.hwv = createFakeWebViewer();
   });
 
   it('should create', () => {
+    fixture.detectChanges();
     expect(component).toBeTruthy();
   });
 });

@@ -1,3 +1,5 @@
 <div class="list-group">
-    <app-model-tree-item *ngIf="rootNodeId != null" [modelTree]="this" [hwv]="hwv" [nodeId]="rootNodeId" [level]="0"></app-model-tree-item>
+  @if (rootNodeId !== null) {
+    <app-model-tree-item [modelTree]="this" [hwv]="hwv" [nodeId]="rootNodeId" [level]="0"></app-model-tree-item>
+  }
 </div>

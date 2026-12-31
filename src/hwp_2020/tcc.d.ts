@@ -1,5 +1,5 @@
 ﻿/** @hidden */
-declare module SC {
+declare namespace SC {
 
     export const enum AttachScope {
         OfInitialEmptyModel = 0
@@ -252,6 +252,9 @@ declare module SC {
         reason: string;
         name: string;
     }
+
+    /** Payload of a "client_message" event. Not declared in the shipped 2020 typings. */
+    export type ClientData = unknown;
 
     export interface BadDataData {
         type: string;
